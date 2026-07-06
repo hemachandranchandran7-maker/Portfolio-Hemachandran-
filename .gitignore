@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local files/scripts not needed in GitHub
+crop_images.py
+metadata.json
+.aistudio

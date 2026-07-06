@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hemachandran Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <script>
+      // Global fail-safe mock for MetaMask/Ethereum wallet
+      window.ethereum = {
+        isMetaMask: true,
+        isConnected: function() { return true; },
+        chainId: '0x1',
+        networkVersion: '1',
+        selectedAddress: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
+        _metamask: {
+          isUnlocked: async function() { return true; }
+        },
+        request: async function(args) {
+          if (!args || !args.method) return null;
+          const method = args.method;
+          if (method === 'eth_requestAccounts' || method === 'eth_accounts') {
+            return [this.selectedAddress];
+          }
+          if (method === 'eth_chainId') {
+            return this.chainId;
+          }
+          if (method === 'net_version') {
+            return this.networkVersion;
+          }
+          if (method === 'eth_blockNumber') {
+            return '0x1111111';
+          }
+          if (method === 'eth_gasPrice') {
+            return '0x4a817c800';
+          }
+          if (method === 'eth_estimateGas') {
+            return '0x5208';
+          }
+          if (method === 'eth_getBalance') {
+            return '0x1bc16d674ec80000'; // 20 ETH
+          }
+          if (method === 'personal_sign') {
+            return '0x30755ed65396facf86c53e6217c52b4da7d6f119775e5a6f2349942502c114164b3c2e176df2c6116f1947e4521715423c8a912e17c8a912e17c8a912e17c8a911c';
+          }
+          if (method === 'eth_sendTransaction') {
+            return '0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a9f342db0b88d8b24148a';
+          }
+          if (method === 'eth_getTransactionCount') {
+            return '0x0';
+          }
+          if (method === 'eth_getCode') {
+            return '0x';
+          }
+          if (method === 'eth_call') {
+            return '0x';
+          }
+          return null;
+        },
+        send: function(method, params) {
+          if (typeof method === 'string') {
+            return this.request({ method: method, params: params });
+          }
+          if (method && typeof method === 'object') {
+            const payload = method;
+            const callback = params;
+            this.request({ method: payload.method, params: payload.params })
+              .then(result => {
+                if (typeof callback === 'function') {
+                  callback(null, { id: payload.id, jsonrpc: '2.0', result: result });
+                }
+              })
+              .catch(err => {
+                if (typeof callback === 'function') {
+                  callback(err);
+                }
+              });
+          }
+        },
+        sendAsync: function(payload, callback) {
+          this.request({ method: payload.method, params: payload.params })
+            .then(result => {
+              if (typeof callback === 'function') {
+                callback(null, { id: payload.id, jsonrpc: '2.0', result: result });
+              }
+            })
+            .catch(err => {
+              if (typeof callback === 'function') {
+                callback(err);
+              }
+            });
+        },
+        on: function(event, callback) {
+          if (event === 'accountsChanged' && typeof callback === 'function') {
+            setTimeout(() => {
+              try {
+                callback([this.selectedAddress]);
+              } catch (e) {}
+            }, 100);
+          }
+          if (event === 'chainChanged' && typeof callback === 'function') {
+            setTimeout(() => {
+              try {
+                callback(this.chainId);
+              } catch (e) {}
+            }, 100);
+          }
+          return this;
+        },
+        removeListener: function() { return this; },
+        addListener: function() { return this; },
+        enable: async function() {
+          return [this.selectedAddress];
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

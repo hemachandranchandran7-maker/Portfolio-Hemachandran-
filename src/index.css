@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-beige-50: #FAF8F5;
+  --color-beige-100: #F4ECE1;
+  --color-beige-200: #EAE0D5;
+  --color-beige-300: #D5C3B3;
+  --color-beige-400: #BCA374;
+  --color-ocean-50: #F0F6FC;
+  --color-ocean-100: #D2E3F4;
+  --color-ocean-600: #1D5D9B;
+  --color-ocean-800: #0F2C59;
+  --color-ocean-900: #002244;
+  --color-ocean-950: #00152B;
+  --color-gold-300: #E6C89C;
+  --color-gold-400: #D4AF37;
+  --color-gold-500: #B49463;
+}
+
+@layer base {
+  body {
+    @apply font-sans scroll-smooth;
+    background-color: #0a0a0a;
+    color: #f5f5f5;
+  }
+
+  /* Apply Lora to all description/paragraph and list text only */
+  p, li, li span {
+    font-family: 'Lora', Georgia, serif;
+  }
+
+  ::selection {
+    background-color: rgba(220, 38, 38, 0.3);
+    color: #ffffff;
+  }
+}
+
+/* Custom premium scrollbar — red themed */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7f1d1d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #dc2626;
+}
+
+/* Hide scrollbars for sliders while preserving native swipe and scrolling functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Hide header completely when the service details popup is active */
+body.services-modal-open header {
+  display: none !important;
+}
